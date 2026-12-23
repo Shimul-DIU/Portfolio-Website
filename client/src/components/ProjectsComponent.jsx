@@ -21,7 +21,7 @@ const projects = [
     description:
       "A full-stack e-commerce platform with a dedicated admin panel for managing products, categories, orders, and users. Customers can browse products, add items to their cart, place orders, and manage their accounts, while administrators can efficiently control the entire store through a secure dashboard.",
     image:
-      "images/Ecommerce.png",
+      "/images/ecommerce_project.png",
     tech: ["React", "Node.js", "MongoDB", "Tailwind CSS"],
     liveLink: "https://shimulshopping.web.app/",
     githubLink: "https://github.com/Shimul-DIU/Ecommerce_website",
@@ -42,7 +42,7 @@ const projects = [
     title: "Doctor Tracker",
     description:
       "A doctor tracking and management application that helps users find doctors, view their details and schedules, and keep track of appointments in one organized place.",
-    image: "/images/doctor-tracker.png", // নিজের ইমেজ লিংক/পাথ বসান
+    image: "/images/doctorTracker.png", // নিজের ইমেজ লিংক/পাথ বসান
     tech: ["Next.js", "Node.js", "MongoDB", "TypeScript","Tailwind CSS"], // আপনার আসল টেক স্ট্যাক দিন
     liveLink: "https://doctor-tracker-web-cxf4-sable.vercel.app", // লাইভ লিংক দিন
     githubLink: "https://github.com/Shimul-DIU/doctor-tracker-web", // রিপো লিংক দিন
@@ -50,19 +50,8 @@ const projects = [
   },
 ];
 const ProjectsComponent = () => {
-  const [width,setWidth]=useState(window.innerWidth);
-  const handleResize=()=>{
-    setWidth(window.innerWidth)
-  }
   const [isVisible, setIsVisible] = useState(false);
   const sectionRef = useRef(null);
-
-  useEffect(() => {
-    window.addEventListener('resize', handleResize);
-    return () => {
-      window.removeEventListener('resize', handleResize);
-    };
-  }, []);
 
   useEffect(() => {
     const observer = new IntersectionObserver(
@@ -99,37 +88,27 @@ const ProjectsComponent = () => {
     <section
       id="projects"
       ref={sectionRef}
-      className="max-w-7xl mx-auto px-3  sm:px-6 lg:px-8 overflow-hidden relative"
+      className="relative mx-auto max-w-7xl overflow-hidden px-4 pb-6 pt-6 sm:px-6 sm:pb-8 sm:pt-8 lg:px-8"
     >
-      {/* Decorative gradient background */}
-      <div className="absolute bg-[#0F1117]  inset-0 "></div>
+      <div className="mx-auto w-full max-w-6xl">
+        <div className="mb-9 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div>
+            <p className="eyebrow mb-3">Featured projects</p>
+            <h2 className="font-['Space_Grotesk'] text-3xl font-semibold tracking-tight text-[#edf7f6] sm:text-5xl">
+              Real products. <span className="text-[#4de0d0]">Real impact.</span>
+            </h2>
+          </div>
+          <p className="max-w-md text-sm leading-7 text-[#a8b9c0]">
+            A selection of web products I&apos;ve designed and built to solve
+            practical problems.
+          </p>
+        </div>
 
-      {/* Decorative circles
-      <div className="absolute top-20 right-10 w-72 h-72"></div>
-      <div className="absolute bottom-20 left-10 w-96 h-96"></div> */}
-
-      <div className="max-w-5xl mx-auto bg-[#171923] p-4 md:p-6 lg-p-8 rounded-2xl  w-full text-center relative z-10">
-
-
-        <h2
-          className={`font-['Playfair_Display'] text-3xl md:text-4xl lg:text-5xl font-bold text-[#F5EFE6] mb-3 transition-all duration-700 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-6"
-            }`}
-        >
-          Featured <span className="text-[#C9A876]">Projects</span>
-        </h2>
-
-        <p
-          className={`text-[#F5EFE6]/60 italic mb-8 max-w-2xl mx-auto font-['Inter'] transition-all duration-700 delay-100 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-6"
-            }`}
-        >
-          Each project represents a unique challenge solved with creativity and technical expertise.
-        </p>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
           {projects.map((project, index) => (
             <div
               key={project.title}
-              className={`group bg-[#171923] backdrop-blur-sm rounded-2xl overflow-hidden border border-[#C9A876]/20 hover:border-[#C9A876]/60 hover:shadow-2xl hover:shadow-[#C9A876]/10 hover:-translate-y-2 transition-all duration-500 ease-out ${isVisible
+              className={`group relative overflow-hidden rounded-2xl border border-white/10 bg-white/[0.035] transition-all duration-300 hover:-translate-y-1 hover:border-[#4de0d0]/40 hover:bg-white/[0.055] ${isVisible
                   ? "opacity-100 translate-y-0"
                   : "opacity-0 translate-y-10"
                 }`}
@@ -137,28 +116,38 @@ const ProjectsComponent = () => {
             >
               {/* Featured Badge */}
               {project.featured && (
-                <div className="absolute top-4 right-4 z-10 bg-[#C9A876] text-[#140D0A] px-3 py-1 rounded-full text-xs font-semibold font-['Inter'] flex items-center gap-1">
+                <div className="absolute right-4 top-4 z-10 flex items-center gap-1 rounded-full border border-[#4de0d0]/25 bg-[#071018]/90 px-3 py-1 text-xs font-semibold text-[#4de0d0] backdrop-blur">
                   <FontAwesomeIcon icon={faStar} className="text-[10px]" />
                   Featured
                 </div>
               )}
 
               {/* Image */}
-              <div className="relative overflow-hidden h-56">
+              <div className="relative h-52 overflow-hidden bg-[#12212d]">
                 <img
                   src={project.image}
                   alt={project.title}
-                  className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700 ease-out"
+                  loading="lazy"
+                  onError={(event) => {
+                    event.currentTarget.src = "/images/project2.png";
+                  }}
+                  className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#140D0A] via-transparent to-transparent opacity-60"></div>
+                <div className="absolute inset-0 bg-gradient-to-t from-[#071018]/80 via-transparent to-transparent"></div>
               </div>
 
               {/* Content */}
-              <div className="p-6 text-left">
-                <h3 className="text-xl font-semibold text-[#F5EFE6] mb-2 font-['Inter'] group-hover:text-[#C9A876] transition-colors duration-300">
+              <div className="p-5 text-left">
+                <div className="mb-2 flex items-center justify-between gap-3">
+                  <span className="text-[10px] font-semibold uppercase tracking-[0.16em] text-[#4de0d0]">
+                    {project.featured ? "Featured" : "Web application"}
+                  </span>
+                  <FontAwesomeIcon icon={faArrowRight} className="text-xs text-[#81969f] transition group-hover:-rotate-45 group-hover:text-[#4de0d0]" />
+                </div>
+                <h3 className="mb-2 font-['Space_Grotesk'] text-xl font-semibold text-[#edf7f6] transition-colors duration-300 group-hover:text-[#4de0d0]">
                   {project.title}
                 </h3>
-                <p className="text-[#F5EFE6]/60 text-sm mb-4 leading-relaxed font-['Inter'] line-clamp-3">
+                <p className="text-[#edf7f6]/60 text-sm mb-4 leading-relaxed font-['Inter'] line-clamp-3">
                   {project.description}
                 </p>
 
@@ -167,7 +156,7 @@ const ProjectsComponent = () => {
                   {project.tech.map((tech) => (
                     <span
                       key={tech}
-                      className="flex items-center gap-1.5 bg-[#C9A876]/10 text-[#C9A876] text-xs font-medium px-3 py-1.5 rounded-full border border-[#C9A876]/20 hover:bg-[#C9A876] hover:text-[#140D0A] transition-all duration-300 cursor-default"
+                      className="flex items-center gap-1.5 bg-[#4de0d0]/10 text-[#4de0d0] text-xs font-medium px-3 py-1.5 rounded-full border border-[#4de0d0]/20 hover:bg-[#4de0d0] hover:text-[#061313] transition-all duration-300 cursor-default"
                     >
                       <FontAwesomeIcon
                         icon={getTechIcon(tech)}
@@ -180,22 +169,22 @@ const ProjectsComponent = () => {
 
                 {/* Links */}
 
-                <div className="flex gap-1 sm:gap-3">
+                <div className="mt-5 flex flex-wrap gap-2">
                   <a
                     href={project.liveLink}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-2 text-sm font-medium bg-[#C9A876] text-[#140D0A] px-3 py-2 rounded-full hover:bg-[#E8D9BE] transition-all duration-300 hover:scale-105 shadow-lg hover:shadow-[#C9A876]/20"
+                    className="flex items-center gap-2 rounded-full bg-[#4de0d0] px-4 py-2 text-xs font-semibold text-[#061313] transition hover:bg-[#8bf5eb]"
                   >
                     <FontAwesomeIcon icon={faExternalLinkAlt} className="text-xs" />
-                    {width < 370 ? "Live" : "Live Demo"}
+                    Live demo
                   </a>
 
                   <a
                     href={project.githubLink}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-center gap-2 text-sm font-medium border border-[#C9A876]/30 text-[#F5EFE6] px-3 py-2 rounded-full hover:bg-[#2A1D16] hover:border-[#C9A876] hover:scale-105 transition-all duration-300"
+                    className="flex items-center gap-2 rounded-full border border-white/10 px-4 py-2 text-xs font-semibold text-[#edf7f6] transition hover:border-[#4de0d0]/50 hover:text-[#4de0d0]"
                   >
                     <FontAwesomeIcon icon={faGithub} className="text-sm" />
                     Code
@@ -206,14 +195,12 @@ const ProjectsComponent = () => {
           ))}
         </div>
 
-        {/* View All Projects Button */}
         <div
-          className={`mt-12 transition-all duration-700 delay-300 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
-            }`}
+          className={`mt-8 flex justify-center transition-all duration-700 delay-300 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"}`}
         >
           <a
             href="/projects"
-            className="inline-flex items-center gap-2 rounded-full border border-[#C9A876]/40 px-8 py-3.5 text-sm font-medium text-[#F5EFE6] transition-all duration-300 hover:bg-[#2A1D16] hover:border-[#C9A876] hover:scale-105 font-['Inter'] group"
+            className="group inline-flex items-center gap-2 rounded-full border border-white/15 px-5 py-3 text-sm font-medium text-[#edf7f6] transition hover:border-[#4de0d0]/50 hover:text-[#4de0d0]"
           >
             View All Projects
             <FontAwesomeIcon

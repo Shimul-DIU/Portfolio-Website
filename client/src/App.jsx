@@ -5,9 +5,7 @@ function App() {
 
   return (
     <>
-      <signUpWithGoogle></signUpWithGoogle>
-      <Mainlayout ></Mainlayout>
-      <h1 className="p-3">Welcome to My Portfolio</h1>
+      <Mainlayout />
     </>
   )
 }

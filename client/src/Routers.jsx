@@ -19,7 +19,7 @@ let router = createBrowserRouter([
       { index: true, element: <Home /> },
       { path: "/about", element: <AboutPage /> },
       { path: "/projects", element: <Projects/> },
-      { path: "/Skills", element: <Skills /> },
+      { path: "/skills", element: <Skills /> },
       { path: "/resume", element: <ResumePage /> },
       { path: "/blog", element: <BlogPage /> },
       { path: "/contact", element: <Contact /> },

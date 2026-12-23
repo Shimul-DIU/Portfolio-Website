@@ -84,19 +84,19 @@ const BlogPost = () => {
     <section
       id="blog"
       ref={sectionRef}
-      className="max-w-7xl mx-auto min-h-fit bg-[#0F1117] flex items-center py-8 px-3 sm:px-6 lg:px-8 overflow-hidden"
+      className="max-w-7xl mx-auto min-h-fit bg-[#071018] flex items-center py-8 px-3 sm:px-6 lg:px-8 overflow-hidden"
     >
       <div
-        className={`max-w-5xl mx-auto w-full border border-[#262936] bg-[#171923] p-4 sm:p-6 rounded-2xl transition-all duration-1000 ease-out delay-200 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
+        className={`max-w-5xl mx-auto w-full border border-[#20323e] bg-[#0d1822] p-4 sm:p-6 rounded-2xl transition-all duration-1000 ease-out delay-200 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
           }`}
       >
         {/* Header */}
         <div className="text-center mb-8">
          
-          <h2 className="font-['Playfair_Display'] text-2xl sm:text-4xl lg:text-5xl font-bold text-[#F5EFE6] leading-tight">
+          <h2 className="font-['Space_Grotesk'] text-2xl sm:text-4xl lg:text-5xl font-bold text-[#edf7f6] leading-tight">
             Latest Articles
           </h2>
-          <p className="text-[#F5EFE6]/60 text-sm sm:text-base font-['Inter'] mt-2 max-w-2xl mx-auto">
+          <p className="text-[#edf7f6]/60 text-sm sm:text-base font-['Inter'] mt-2 max-w-2xl mx-auto">
             Insights, tutorials, and thoughts on web development and technology.
           </p>
         </div>
@@ -106,10 +106,10 @@ const BlogPost = () => {
           {blogPosts.map((post) => (
             <article
               key={post.id}
-              className="bg-[#0F1117] rounded-xl overflow-hidden border border-[#262936] transition-all duration-300 hover:border-[#C9A876]/50 hover:-translate-y-1 hover:shadow-xl flex flex-col"
+              className="bg-[#071018] rounded-xl overflow-hidden border border-[#20323e] transition-all duration-300 hover:border-[#4de0d0]/50 hover:-translate-y-1 hover:shadow-xl flex flex-col"
             >
               {/* Image */}
-              <div className="relative w-full aspect-[16/9] bg-[#222629] overflow-hidden">
+              <div className="relative w-full aspect-[16/9] bg-[#13232d] overflow-hidden">
                 <img
                   src={post.image}
                   alt={post.title}
@@ -123,31 +123,31 @@ const BlogPost = () => {
               {/* Content */}
               <div className="p-4 flex flex-col flex-grow">
                 {/* Meta */}
-                <div className="flex items-center gap-3 text-xs text-[#F5EFE6]/50 font-['Inter'] mb-2">
+                <div className="flex items-center gap-3 text-xs text-[#edf7f6]/50 font-['Inter'] mb-2">
                   <span className="flex items-center gap-1">
-                    <FontAwesomeIcon icon={faCalendarAlt} className="text-[#C9A876] text-[10px]" />
+                    <FontAwesomeIcon icon={faCalendarAlt} className="text-[#4de0d0] text-[10px]" />
                     {post.date}
                   </span>
                   <span className="flex items-center gap-1">
-                    <FontAwesomeIcon icon={faUser} className="text-[#C9A876] text-[10px]" />
+                    <FontAwesomeIcon icon={faUser} className="text-[#4de0d0] text-[10px]" />
                     {post.author}
                   </span>
                 </div>
 
                 {/* Title */}
-                <h3 className="font-['Playfair_Display'] text-lg sm:text-xl font-bold text-[#F5EFE6] leading-tight mb-2 line-clamp-2">
+                <h3 className="font-['Space_Grotesk'] text-lg sm:text-xl font-bold text-[#edf7f6] leading-tight mb-2 line-clamp-2">
                   {post.title}
                 </h3>
 
                 {/* Excerpt */}
-                <p className="text-[#F5EFE6]/70 text-sm font-['Inter'] leading-relaxed flex-grow line-clamp-3">
+                <p className="text-[#edf7f6]/70 text-sm font-['Inter'] leading-relaxed flex-grow line-clamp-3">
                   {post.excerpt}
                 </p>
 
                 {/* Read More Link */}
                 <a
                   href={`/blog/${post.slug}`}
-                  className="inline-flex items-center gap-2 mt-4 text-[#C9A876] text-sm font-['Inter'] font-medium hover:gap-3 transition-all duration-300 group"
+                  className="inline-flex items-center gap-2 mt-4 text-[#4de0d0] text-sm font-['Inter'] font-medium hover:gap-3 transition-all duration-300 group"
                 >
                   <span>Read More</span>
                   <FontAwesomeIcon
@@ -164,7 +164,7 @@ const BlogPost = () => {
         <div className="text-center mt-8">
           <a
             href="/blog"
-            className="inline-flex items-center justify-center gap-2.5 rounded-full border border-[#C9A876]/40 bg-transparent px-6 py-2.5 text-xs sm:text-sm font-semibold text-[#F5EFE6] transition-all duration-300 hover:bg-[#C9A876] hover:text-[#140D0A] hover:-translate-y-0.5 font-['Inter']"
+            className="inline-flex items-center justify-center gap-2.5 rounded-full border border-[#4de0d0]/40 bg-transparent px-6 py-2.5 text-xs sm:text-sm font-semibold text-[#edf7f6] transition-all duration-300 hover:bg-[#4de0d0] hover:text-[#061313] hover:-translate-y-0.5 font-['Inter']"
           >
             View All Posts
           </a>

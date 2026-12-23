@@ -9,7 +9,7 @@ const DARK_ICONS = ["express", "nextjs", "github"];
 
 const PostCover = ({ post, large = false }) => {
   const [imgFailed, setImgFailed] = useState(false);
-  const [from, to] = post.colors || ["#1a1a2e", "#C9A876"];
+  const [from, to] = post.colors || ["#1a1a2e", "#4de0d0"];
 
   // নিজের ছবি থাকলে সেটা আগে দেখাবে
   if (post.image && !imgFailed) {

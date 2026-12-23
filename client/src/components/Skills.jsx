@@ -1,40 +1,23 @@
 import { useEffect, useRef, useState } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
-  faReact,
-  faNodeJs,
-  faPython,
-  faJs,
-  faGitAlt,
-  faHtml5,
-  faCss3Alt,
-  faFigma,
-  faGithub,
-} from "@fortawesome/free-brands-svg-icons";
-import {
+  faDatabase,
   faPalette,
   faServer,
-  faCode,
-  faTools,
-  faDatabase,
-  faCloud,
-  faLaptopCode,
-  faCogs,
-  faSquare,
+  faScrewdriverWrench,
 } from "@fortawesome/free-solid-svg-icons";
 
 const skillCategories = [
   {
     title: "Frontend",
     icon: faPalette,
-    iconColor: "#C9A876",
     skills: [
-      "React Js",
-      "Next Js",
+      "React",
+      "Next.js",
       "HTML5",
       "CSS3",
       "JavaScript",
-        "TypeScript",
+      "TypeScript",
       "Tailwind CSS",
       "DaisyUI",
     ],
@@ -42,36 +25,30 @@ const skillCategories = [
   {
     title: "Backend",
     icon: faServer,
-    iconColor: "#C9A876",
     skills: [
-      "Node Js",
+      "Node.js",
+      "Express.js",
+      "NestJS",
       "Python",
-      "MySQL",
-      "MongoDB",
-        "postgreSQL",
-      "Firebase",
-      "Nest JS",
-      "Express Js",
+      "REST APIs",
+      "Authentication",
     ],
   },
   {
-    title: "Programming",
-    icon: faCode,
-    iconColor: "#C9A876",
-    skills: ["JavaScript", "TypeScript", "Python", "C++", "C"],
+    title: "Database",
+    icon: faDatabase,
+    skills: ["MongoDB", "PostgreSQL", "MySQL", "Firebase", "Data modeling"],
   },
   {
-    title: "Tools & Platforms",
-    icon: faTools,
-    iconColor: "#C9A876",
+    title: "Tools & workflow",
+    icon: faScrewdriverWrench,
     skills: [
       "Git",
       "GitHub",
-      "Netlify",
       "VS Code",
       "Postman",
       "Figma",
-      "Canva",
+      "Netlify",
       "Google Colab",
     ],
   },
@@ -100,101 +77,54 @@ const Skills = () => {
     <section
       id="skills"
       ref={sectionRef}
-      className="max-w-7xl mx-auto py-10 px-3 sm:px-6 lg:px-8  overflow-hidden relative"
+      className="mx-auto max-w-7xl px-4 pb-6 pt-6 sm:px-6 sm:pb-8 sm:pt-8 lg:px-8"
     >
-      {/* Decorative gradient background */}
-      <div className="absolute inset-0 bg-[#0F1117]"></div>
+      <div className="mx-auto max-w-6xl">
+        <div className="mb-9 max-w-2xl">
+          <p className="eyebrow mb-3">Technical skills</p>
+          <h2 className="font-['Space_Grotesk'] text-3xl font-semibold tracking-tight text-[#edf7f6] sm:text-5xl">
+            The tools I build with.
+          </h2>
+          <p className="mt-3 text-sm leading-7 text-[#a8b9c0] sm:text-base">
+            A practical stack for building responsive interfaces, dependable
+            backends, and complete web products.
+          </p>
+        </div>
 
-      {/* Decorative circles */}
-      {/* <div className="absolute top-20 left-10 w-64 h-64 bg-[#C9A876]/5 rounded-full blur-3xl"></div>
-      <div className="absolute bottom-20 right-10 w-80 h-80 bg-[#C9A876]/5 rounded-full blur-3xl"></div> */}
-
-      {/* Content container with max-w-5xl to match banner/about cards */}
-      <div className="max-w-5xl p-2 md:p-8 bg-[#171923] rounded-2xl mx-auto w-full text-center relative z-10">
-
-
-        <h2
-          className={`font-['Playfair_Display'] text-3xl md:text-4xl lg:text-5xl font-bold text-[#F5EFE6] mb-3 transition-all duration-700 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-6"
-            }`}
-        >
-          My <span className="text-[#C9A876]">Expertise</span>
-        </h2>
-
-        <p
-          className={`text-[#F5EFE6]/60 italic mb-7 max-w-2xl mx-auto font-['Inter'] transition-all duration-700 delay-100 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-6"
-            }`}
-        >
-          Expertise in building modern web applications with cutting-edge technologies
-          and best practices.
-        </p>
-
-        {/* Full width divider */}
-        <div className="relative w-screen left-1/2 -translate-x-1/2 h-px bg-gradient-to-r from-transparent via-[#C9A876]/30 to-transparent mb-6"></div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {skillCategories.map((category, catIndex) => (
-            <div
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {skillCategories.map((category, index) => (
+            <article
               key={category.title}
-              className={`group bg-[#171923]/50 backdrop-blur-sm rounded-2xl py-6 border border-[#C9A876]/20 hover:border-[#C9A876]/60 hover:shadow-2xl hover:shadow-[#C9A876]/10 hover:-translate-y-2 transition-all duration-500 ease-out ${isVisible
-                ? "opacity-100 translate-y-0"
-                : "opacity-0 translate-y-10"
-                }`}
-              style={{ transitionDelay: `${catIndex * 150}ms` }}
+              className={`rounded-2xl border border-white/10 bg-white/[0.035] p-5 transition-all duration-500 hover:-translate-y-1 hover:border-[#4de0d0]/40 hover:bg-white/[0.055] ${
+                isVisible
+                  ? "translate-y-0 opacity-100"
+                  : "translate-y-5 opacity-0"
+              }`}
+              style={{ transitionDelay: `${index * 100}ms` }}
             >
-              <div className="relative">
-                {/* Icon background glow */}
-                <div className="absolute inset-0 bg-[#C9A876]/10 blur-2xl rounded-full -z-10 group-hover:blur-3xl transition-all duration-500"></div>
-                <div className="w-16 h-16 mx-auto rounded-full bg-[#C9A876]/10 flex items-center justify-center mb-4 group-hover:bg-[#C9A876]/20 transition-all duration-300">
-                  <FontAwesomeIcon
-                    icon={category.icon}
-                    className="text-3xl text-[#C9A876] group-hover:scale-110 transition-all duration-300"
-                  />
-                </div>
+              <div className="mb-5 flex items-center justify-between">
+                <span className="flex h-10 w-10 items-center justify-center rounded-xl border border-[#4de0d0]/20 bg-[#4de0d0]/[0.08] text-[#4de0d0]">
+                  <FontAwesomeIcon icon={category.icon} />
+                </span>
+                <span className="font-mono text-xs text-[#71858d]">
+                  0{index + 1}
+                </span>
               </div>
-
-              <h3 className="text-lg font-semibold text-[#F5EFE6] mb-4 font-['Inter']">
+              <h3 className="mb-4 font-['Space_Grotesk'] text-lg font-semibold text-[#edf7f6]">
                 {category.title}
               </h3>
-
-              <div className="flex flex-wrap gap-2 justify-center">
-                {category.skills.map((skill, skillIndex) => (
+              <div className="flex flex-wrap gap-2">
+                {category.skills.map((skill) => (
                   <span
                     key={skill}
-                    className={`bg-[#C9A876]/10 text-[#C9A876] text-sm font-medium px-3 py-1.5 rounded-full border border-[#C9A876]/20 hover:bg-[#C9A876] hover:text-[#140D0A] hover:border-[#C9A876] transition-all duration-300 cursor-default ${isVisible ? "opacity-100 scale-100" : "opacity-0 scale-75"
-                      }`}
-                    style={{
-                      transitionDelay: `${catIndex * 150 + skillIndex * 60}ms`,
-                    }}
+                    className="rounded-full border border-white/10 bg-[#071018]/60 px-2.5 py-1 text-xs text-[#b6c7cc] transition hover:border-[#4de0d0]/40 hover:text-[#4de0d0]"
                   >
                     {skill}
                   </span>
                 ))}
               </div>
-            </div>
+            </article>
           ))}
-        </div>
-
-        {/* Additional Stats */}
-        <div
-          className={`mt-8 grid grid-cols-2 md:grid-cols-4 gap-4 max-w-3xl mx-auto transition-all duration-700 delay-300 ${isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
-            }`}
-        >
-          <div className="bg-[#171923] border border-[#C9A876]/20 rounded-xl px-4 py-3 hover:border-[#C9A876]/50 transition-all duration-300">
-            <p className="text-sm sm:text-lg md:text-lg font-bold text-[#C9A876] font-['Inter']">20+</p>
-            <p className="text-xs text-[#F5EFE6]/50 font-['Inter'] uppercase tracking-wider">Technologies</p>
-          </div>
-          <div className="bg-[#171923] border border-[#C9A876]/20 rounded-xl px-4 py-3 hover:border-[#C9A876]/50 transition-all duration-300">
-            <p className="text-sm sm:text-lg md:text-lg font-bold text-[#C9A876] font-['Inter']">10+</p>
-            <p className="text-xs sm:text-md text-[#F5EFE6]/50 font-['Inter'] uppercase tracking-wider">Projects</p>
-          </div>
-          <div className="bg-[#171923] border border-[#C9A876]/20 rounded-xl px-4 py-3 hover:border-[#C9A876]/50 transition-all duration-300">
-            <p className="text-sm sm:text-lg md:text-lg font-bold text-[#C9A876] font-['Inter']">4+ Years</p>
-            <p className="text-xs sm:text-md text-[#F5EFE6]/50 font-['Inter'] uppercase tracking-wider"> Experience</p>
-          </div>
-          <div className="bg-[#171923] border border-[#C9A876]/20 rounded-xl px-4 py-3 hover:border-[#C9A876]/50 transition-all duration-300">
-            <p className="text-sm sm:text-lg md:text-lg font-bold text-[#C9A876] font-['Inter']">24/7</p>
-            <p className="text-xs sm:text-md text-[#F5EFE6]/50 font-['Inter'] uppercase tracking-wider">Available</p>
-          </div>
         </div>
       </div>
     </section>

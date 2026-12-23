@@ -63,7 +63,7 @@ const Contact = () => {
       } else {
         setStatus("error");
       }
-    } catch (error) {
+    } catch {
       setStatus("error");
     }
   };
@@ -107,20 +107,22 @@ const Contact = () => {
     <section
       id="contact"
       ref={sectionRef}
-      className="max-w-7xl mx-auto min-h-fit bg-[#0F1117] flex items-center py-8 px-3 sm:px-6 lg:px-8 overflow-hidden"
+      className="mx-auto max-w-7xl overflow-hidden px-4 pb-8 pt-6 sm:px-6 sm:pb-10 sm:pt-8 lg:px-8"
     >
       <div
-        className={`max-w-5xl mx-auto w-full border border-[#262936] bg-[#171923] p-4 sm:p-6 rounded-2xl transition-all duration-1000 ease-out delay-200 ${
+        className={`mx-auto w-full max-w-6xl transition-all duration-700 ${
           isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
         }`}
       >
         {/* Header */}
-        <div className="text-center mb-8">
-          <h2 className="font-['Playfair_Display'] text-2xl sm:text-4xl lg:text-5xl font-bold text-[#F5EFE6] leading-tight">
-            Let's Connect
+        <div className="mb-9 max-w-2xl">
+          <p className="eyebrow mb-3">Contact</p>
+          <h2 className="font-['Space_Grotesk'] text-3xl font-semibold tracking-tight text-[#edf7f6] sm:text-5xl">
+            Let&apos;s build something real.
           </h2>
-          <p className="text-[#F5EFE6]/60 text-sm sm:text-base font-['Inter'] mt-2 max-w-2xl mx-auto">
-            Have a project in mind or want to collaborate? I'd love to hear from you.
+          <p className="mt-3 text-sm leading-7 text-[#a8b9c0] sm:text-base">
+            Have a project in mind, need a web application, or want to
+            collaborate? Send a note and let&apos;s talk.
           </p>
         </div>
 
@@ -134,16 +136,16 @@ const Contact = () => {
                   href={item.link}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-start gap-4 p-4 rounded-xl bg-[#0F1117] border border-[#262936] transition-all duration-300 hover:border-[#C9A876]/40 hover:-translate-y-0.5 group"
+                  className="group flex items-start gap-4 rounded-2xl border border-white/10 bg-white/[0.035] p-4 transition-all duration-300 hover:-translate-y-0.5 hover:border-[#4de0d0]/40"
                 >
-                  <div className="w-10 h-10 flex-shrink-0 rounded-full bg-[#C9A876]/10 flex items-center justify-center text-[#C9A876] group-hover:bg-[#C9A876] group-hover:text-[#140D0A] transition-all duration-300">
+                  <div className="w-10 h-10 flex-shrink-0 rounded-full bg-[#4de0d0]/10 flex items-center justify-center text-[#4de0d0] group-hover:bg-[#4de0d0] group-hover:text-[#061313] transition-all duration-300">
                     <FontAwesomeIcon icon={item.icon} className="text-sm" />
                   </div>
                   <div>
-                    <p className="text-[#C9A876] text-xs font-['Inter'] uppercase tracking-wider">
+                    <p className="text-[#4de0d0] text-xs font-['Inter'] uppercase tracking-wider">
                       {item.label}
                     </p>
-                    <p className="text-[#F5EFE6] font-['Inter'] font-medium text-sm sm:text-base break-all">
+                    <p className="text-[#edf7f6] font-['Inter'] font-medium text-sm sm:text-base break-all">
                       {item.value}
                     </p>
                   </div>
@@ -152,8 +154,8 @@ const Contact = () => {
             </div>
 
             {/* Social Links */}
-            <div className="p-4 rounded-xl bg-[#0F1117] border border-[#262936]">
-              <p className="text-[#C9A876] text-xs font-['Inter'] uppercase tracking-wider mb-3">
+            <div className="rounded-2xl border border-white/10 bg-white/[0.035] p-4">
+              <p className="text-[#4de0d0] text-xs font-['Inter'] uppercase tracking-wider mb-3">
                 Connect with me
               </p>
               <div className="flex gap-3">
@@ -163,7 +165,7 @@ const Contact = () => {
                     href={social.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="w-9 h-9 rounded-full flex items-center justify-center border border-[#C9A876]/30 bg-[#171923] text-white hover:bg-[#C9A876] hover:text-[#140D0A] transition-all duration-300 hover:scale-110"
+                    className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-[#071018] text-[#a8b9c0] transition-all duration-300 hover:border-[#4de0d0]/50 hover:text-[#4de0d0]"
                     title={social.label}
                   >
                     <FontAwesomeIcon icon={social.icon} className="text-sm" />
@@ -190,7 +192,7 @@ const Contact = () => {
                 <div>
                   <label
                     htmlFor="name"
-                    className="block text-[#C9A876] text-xs font-['Inter'] uppercase tracking-wider mb-1"
+                    className="block text-[#4de0d0] text-xs font-['Inter'] uppercase tracking-wider mb-1"
                   >
                     Your Name *
                   </label>
@@ -199,14 +201,14 @@ const Contact = () => {
                     id="name"
                     name="name"
                     required
-                    className="w-full px-4 py-2.5 rounded-xl bg-[#0F1117] border border-[#262936] text-[#F5EFE6] placeholder-[#F5EFE6]/40 font-['Inter'] text-sm outline-none focus:border-[#C9A876] transition-colors"
+                    className="w-full rounded-xl border border-white/10 bg-white/[0.035] px-4 py-3 font-['Inter'] text-sm text-[#edf7f6] outline-none transition-colors placeholder:text-[#81969f] focus:border-[#4de0d0]/60"
                     placeholder="Enter your name"
                   />
                 </div>
                 <div>
                   <label
                     htmlFor="email"
-                    className="block text-[#C9A876] text-xs font-['Inter'] uppercase tracking-wider mb-1"
+                    className="block text-[#4de0d0] text-xs font-['Inter'] uppercase tracking-wider mb-1"
                   >
                     Email Address *
                   </label>
@@ -215,7 +217,7 @@ const Contact = () => {
                     id="email"
                     name="email"
                     required
-                    className="w-full px-4 py-2.5 rounded-xl bg-[#0F1117] border border-[#262936] text-[#F5EFE6] placeholder-[#F5EFE6]/40 font-['Inter'] text-sm outline-none focus:border-[#C9A876] transition-colors"
+                    className="w-full rounded-xl border border-white/10 bg-white/[0.035] px-4 py-3 font-['Inter'] text-sm text-[#edf7f6] outline-none transition-colors placeholder:text-[#81969f] focus:border-[#4de0d0]/60"
                     placeholder="your.email@example.com"
                   />
                 </div>
@@ -224,7 +226,7 @@ const Contact = () => {
               <div>
                 <label
                   htmlFor="subject"
-                  className="block text-[#C9A876] text-xs font-['Inter'] uppercase tracking-wider mb-1"
+                  className="block text-[#4de0d0] text-xs font-['Inter'] uppercase tracking-wider mb-1"
                 >
                   Subject
                 </label>
@@ -232,7 +234,7 @@ const Contact = () => {
                   type="text"
                   id="subject"
                   name="subject"
-                  className="w-full px-4 py-2.5 rounded-xl bg-[#0F1117] border border-[#262936] text-[#F5EFE6] placeholder-[#F5EFE6]/40 font-['Inter'] text-sm outline-none focus:border-[#C9A876] transition-colors"
+                  className="w-full rounded-xl border border-white/10 bg-white/[0.035] px-4 py-3 font-['Inter'] text-sm text-[#edf7f6] outline-none transition-colors placeholder:text-[#81969f] focus:border-[#4de0d0]/60"
                   placeholder="Project discussion"
                 />
               </div>
@@ -240,7 +242,7 @@ const Contact = () => {
               <div>
                 <label
                   htmlFor="message"
-                  className="block text-[#C9A876] text-xs font-['Inter'] uppercase tracking-wider mb-1"
+                  className="block text-[#4de0d0] text-xs font-['Inter'] uppercase tracking-wider mb-1"
                 >
                   Message *
                 </label>
@@ -249,7 +251,7 @@ const Contact = () => {
                   name="message"
                   rows={5}
                   required
-                  className="w-full px-4 py-2.5 rounded-xl bg-[#0F1117] border border-[#262936] text-[#F5EFE6] placeholder-[#F5EFE6]/40 font-['Inter'] text-sm outline-none focus:border-[#C9A876] transition-colors resize-none"
+                  className="w-full resize-none rounded-xl border border-white/10 bg-white/[0.035] px-4 py-3 font-['Inter'] text-sm text-[#edf7f6] outline-none transition-colors placeholder:text-[#81969f] focus:border-[#4de0d0]/60"
                   placeholder="Tell me about your project..."
                 />
               </div>
@@ -257,7 +259,7 @@ const Contact = () => {
               <button
                 type="submit"
                 disabled={status === "sending"}
-                className="inline-flex items-center justify-center gap-2.5 w-full sm:w-auto rounded-full bg-[#C9A876] px-8 py-3 text-sm font-semibold text-[#140D0A] transition-all duration-300 hover:bg-[#E8D9BE] hover:-translate-y-0.5 hover:shadow-xl shadow-md font-['Inter'] disabled:opacity-70 disabled:cursor-not-allowed disabled:hover:translate-y-0"
+                className="inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-[#4de0d0] px-6 py-3 text-sm font-semibold text-[#061313] transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#8bf5eb] disabled:cursor-not-allowed disabled:opacity-70 disabled:hover:translate-y-0 sm:w-auto"
               >
                 <span>{status === "sending" ? "Sending..." : "Send Message"}</span>
                 <FontAwesomeIcon
